@@ -26,6 +26,7 @@ public class ShooterSubsystem extends SubsystemBase {
     ShooterMotor = new TalonFX(0);
     secondMotor = new TalonFX(1);
     ShooterMotor.setControl(new Follower(secondMotor.getDeviceID(), false));
+    S_Shooter = ShooterStates.S_NotLaunching;
   }
 /** Methods :3 */
   public void Notlaunching(){

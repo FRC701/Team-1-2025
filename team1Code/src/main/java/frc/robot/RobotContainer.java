@@ -12,7 +12,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.commands.LaunchingBlast;
-import frc.robot.commands.NotLaunching;
+import frc.robot.commands.ActualLaunch;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -32,11 +32,11 @@ public class RobotContainer {
 
   public ShooterSubsystem ShootSub;
   public LaunchingBlast Shoot;
-  public NotLaunching Unshoot;
+  public ActualLaunch ActualShoot;
   public RobotContainer() {
     ShootSub = new ShooterSubsystem();
     Shoot = new LaunchingBlast(ShootSub);
-    Unshoot = new NotLaunching(ShootSub);
+    ActualShoot = new ActualLaunch();
     configureBindings();
   }
 
@@ -52,7 +52,7 @@ public class RobotContainer {
   private void configureBindings() {
  
  m_driverController.a().onTrue(Shoot);
- m_driverController.a().onFalse(Unshoot);
+ m_driverController.a().onFalse(ActualShoot);
  
   }
 

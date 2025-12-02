@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.subsystems.ShooterSubsystem;
+import frc.robot.subsystems.FeederSubsystem;
 import frc.robot.commands.LaunchingBlast;
 import frc.robot.commands.ActualLaunch;
 
@@ -31,12 +32,14 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
 
   public ShooterSubsystem ShootSub;
+  public FeederSubsystem FeedSub;
   public LaunchingBlast Shoot;
   public ActualLaunch ActualShoot;
   public RobotContainer() {
     ShootSub = new ShooterSubsystem();
+    FeedSub = new FeederSubsystem();
     Shoot = new LaunchingBlast(ShootSub);
-    ActualShoot = new ActualLaunch();
+    ActualShoot = new ActualLaunch(FeedSub);
     configureBindings();
   }
 

@@ -4,6 +4,8 @@
 
 package frc.robot.subsystems;
 
+import java.time.chrono.MinguoChronology;
+
 import com.ctre.phoenix6.configs.MotorOutputConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
@@ -12,6 +14,8 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import frc.robot.subsystems.Intakesubsys;
+import frc.robot.subsystems.Intakesubsys.IntakeStates;
 
 public class FeederSubsystem extends SubsystemBase {
   /** Creates a new FeederSubsystem. */
@@ -25,9 +29,11 @@ public class FeederSubsystem extends SubsystemBase {
   }
   //assignes class or name or whatever to the states
   public static FeederStates mFeederStates;
+  public Intakesubsys mIntake;
 
   public FeederSubsystem() {
     FeederMotor = new TalonFX(1);
+    mIntake = new Intakesubsys();
     //Lines below are tied to banner sensor
     mTalonFXConfig = new TalonFXConfiguration();
     mTalonFXConfig.HardwareLimitSwitch.ForwardLimitEnable = false;
@@ -65,6 +71,7 @@ public class FeederSubsystem extends SubsystemBase {
       case S_NotFilled:
         if(!revLimitStatus()){
           mFeederStates = FeederStates.S_Filled;
+          mIntake.S_intake = IntakeStates.S_off;
         }
         else{
         MoveFeederMotor();
@@ -73,6 +80,7 @@ public class FeederSubsystem extends SubsystemBase {
       case S_Feeding:
         if(revLimitStatus()){
           mFeederStates = FeederStates.S_NotFilled;
+          mIntake.S_intake = IntakeStates.S_on;
         }
         else{
         MoveFeederMotor();

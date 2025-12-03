@@ -6,7 +6,7 @@ package frc.robot.subsystems;
 
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
-
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ShooterSubsystem extends SubsystemBase {
@@ -15,11 +15,13 @@ public class ShooterSubsystem extends SubsystemBase {
   private TalonFX secondMotor;
   /** creates states */  
   public enum ShooterStates {
-      S_NotLaunching, S_Launching
+      S_NotLaunching, S_Launching, S_Accelerate
     }
   
     /**defines states */
   public static ShooterStates S_Shooter;
+
+  private Timer mTimer;
 
 /** ShooterSubsystem */
   public ShooterSubsystem() {
@@ -27,6 +29,7 @@ public class ShooterSubsystem extends SubsystemBase {
     secondMotor = new TalonFX(1);
     ShooterMotor.setControl(new Follower(secondMotor.getDeviceID(), false));
     S_Shooter = ShooterStates.S_NotLaunching;
+    mTimer = new Timer();
   }
 /** Methods :3 */
   public void Notlaunching(){
@@ -35,7 +38,21 @@ public class ShooterSubsystem extends SubsystemBase {
   }
   public void Launching(){
     ShooterMotor.setVoltage(12);
+    
+    if(!mTimer.isRunning()){
+      mTimer.start();
+    }
+    if(mTimer.hasElapsed(2)){
+      mTimer.stop();
+      mTimer.reset();
+      S_Shooter = ShooterStates.S_NotLaunching;
+    }
+  }
     /** This is on launching, supposed to hold here */
+    public void Accelerate(){
+      ShooterMotor.setVoltage(12);
+      /** this is for the timer lol */
+    
   }
 
   /** switchcase */
@@ -46,6 +63,9 @@ public void CheckShooterState(){
     break;
     case S_Launching:
       Launching();
+    break;
+    case S_Accelerate:
+      Accelerate();
     break;
   }
 

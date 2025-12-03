@@ -23,6 +23,6 @@ public LaunchingBlast(ShooterSubsystem Sh){
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    LaunchBlast.S_Shooter = ShooterStates.S_Launching;
+    LaunchBlast.S_Shooter = ShooterStates.S_Accelerate;
   }
 }

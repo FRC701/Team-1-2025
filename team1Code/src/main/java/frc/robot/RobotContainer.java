@@ -36,7 +36,7 @@ public class RobotContainer {
   public RobotContainer() {
     ShootSub = new ShooterSubsystem();
     Shoot = new LaunchingBlast(ShootSub);
-    ActualShoot = new ActualLaunch();
+    ActualShoot = new ActualLaunch(ShootSub);
     configureBindings();
   }
 

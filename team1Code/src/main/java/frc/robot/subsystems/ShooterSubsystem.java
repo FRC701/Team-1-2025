@@ -6,7 +6,7 @@ package frc.robot.subsystems;
 
 import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.hardware.TalonFX;
-
+import frc.robot.Constants.ShooterConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ShooterSubsystem extends SubsystemBase {
@@ -23,8 +23,8 @@ public class ShooterSubsystem extends SubsystemBase {
 
 /** ShooterSubsystem */
   public ShooterSubsystem() {
-    ShooterMotor = new TalonFX(0);
-    secondMotor = new TalonFX(1);
+    ShooterMotor = new TalonFX(ShooterConstants.kShooterMotor1);
+    secondMotor = new TalonFX(ShooterConstants.kShooterMotor2);
     ShooterMotor.setControl(new Follower(secondMotor.getDeviceID(), false));
     S_Shooter = ShooterStates.S_NotLaunching;
   }

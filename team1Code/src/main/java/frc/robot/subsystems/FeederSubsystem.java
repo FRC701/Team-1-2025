@@ -13,7 +13,7 @@ import com.ctre.phoenix6.signals.ForwardLimitValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants;
+import frc.robot.Constants.FeederConstants;
 import frc.robot.subsystems.Intakesubsys;
 import frc.robot.subsystems.Intakesubsys.IntakeStates;
 
@@ -32,7 +32,7 @@ public class FeederSubsystem extends SubsystemBase {
   public Intakesubsys mIntake;
 
   public FeederSubsystem() {
-    FeederMotor = new TalonFX(1);
+    FeederMotor = new TalonFX(FeederConstants.kFeederMotor);
     mIntake = new Intakesubsys();
     //Lines below are tied to banner sensor
     mTalonFXConfig = new TalonFXConfiguration();
